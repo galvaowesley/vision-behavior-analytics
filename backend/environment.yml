@@ -1,0 +1,15 @@
+# Conda/mamba alternative to uv.
+# Usage:
+#   conda env create -f environment.yml      (or: mamba env create -f environment.yml)
+#   conda activate vision-behavior-analysis
+#   pip install -e .                          # installs deps from pyproject.toml
+#
+# pyproject.toml remains the single source of truth for dependencies.
+name: vision-behavior-analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -e .

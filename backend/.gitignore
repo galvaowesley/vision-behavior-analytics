@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environment
+.env
+
+# Downloaded model assets (fetched via scripts/download_models.py)
+app/models/*.task
+app/models/*.tflite
+app/models/*.onnx
