@@ -67,7 +67,9 @@ class _OnnxFer:
         logits = self._session.run(None, {self._input: blob})[0][0]
         exp = np.exp(logits - logits.max())
         probs = exp / exp.sum()
-        ranked = sorted(zip(FERPLUS_LABELS, probs), key=lambda kv: kv[1], reverse=True)
+        ranked = sorted(
+            zip(FERPLUS_LABELS, probs, strict=False), key=lambda kv: kv[1], reverse=True
+        )
         return EmotionResult(
             dominant=ranked[0][0],
             scores=[EmotionScore(label=k, score=float(v)) for k, v in ranked],

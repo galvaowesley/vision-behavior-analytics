@@ -6,9 +6,8 @@ Runs the model **once** per frame and publishes the raw results on the
 
 from __future__ import annotations
 
-import numpy as np
-
 import mediapipe as mp
+import numpy as np
 from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision
 

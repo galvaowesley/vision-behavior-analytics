@@ -9,9 +9,9 @@ ones that make sense for them.
 It is built as an ally for **video-based assessments**: eye tracking, attention,
 drowsiness, emotion, pose, gesticulation and face recognition.
 
-> Status: the **backend** is complete and verified end-to-end. The **React
-> dashboard** (live video on the right, temporal stats on the left, vision
-> overlays and eye zoom) is the next deliverable and lands on the same branch.
+> Status: the **backend** and the **React dashboard** are both implemented and
+> verified — live video on the right with vision overlays and an eye-tracking
+> zoom, temporal statistics on the left, and a feature picker.
 
 ---
 
@@ -110,7 +110,11 @@ backend/
 │   └── streaming/         live WebSocket session + video job manager
 ├── scripts/download_models.py
 └── tests/
-frontend/                  React dashboard (coming next)
+frontend/                  React + TypeScript dashboard
+├── src/components/        VideoPanel (overlays + eye zoom), Dashboard, ...
+├── src/useLiveSession.ts  webcam capture → WebSocket frames
+└── src/overlay.ts         canvas drawing of face mesh / pose / gaze
+docker-compose.yml         backend + frontend
 ```
 
 ---
@@ -149,6 +153,21 @@ uv run uvicorn app.main:app --reload
 ```
 
 Open **http://localhost:8000/docs** for interactive Swagger docs.
+
+## Quickstart (frontend)
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Open **http://localhost:5173**. The dev server proxies `/api` and `/ws` to the
+backend at `http://localhost:8000` (override with `VBA_BACKEND`).
+
+## Run both with Docker
+
+```bash
+docker compose up --build      # backend on :8000, frontend on :5173
+```
 
 ---
 

@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from fastapi import WebSocket, WebSocketDisconnect
 
 from ..config import Settings
-from ..features import DEFAULT_FEATURES, Feature
+from ..features import DEFAULT_FEATURES
 from ..frame_utils import decode_jpeg, prepare
 from ..pipeline import Pipeline
 from ..schemas import FrameResult, SessionConfig

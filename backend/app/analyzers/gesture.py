@@ -6,9 +6,8 @@ by handedness across frames.
 
 from __future__ import annotations
 
-import numpy as np
-
 import mediapipe as mp
+import numpy as np
 from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision
 
@@ -58,7 +57,7 @@ class GestureAnalyzer(Analyzer):
         speeds: list[float] = []
         wrists: dict[str, np.ndarray] = {}
 
-        for raw, handedness in zip(result.hand_landmarks, result.handedness):
+        for raw, handedness in zip(result.hand_landmarks, result.handedness, strict=False):
             label = handedness[0].category_name  # "Left" or "Right"
             if label == "Left":
                 left = _to_landmarks(raw)

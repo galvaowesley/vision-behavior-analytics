@@ -1,0 +1,21 @@
+# Runs the backend (FastAPI) and frontend (Vite dev server) together.
+#   docker compose up --build
+# Then open http://localhost:5173
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      - VBA_BACKEND=http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

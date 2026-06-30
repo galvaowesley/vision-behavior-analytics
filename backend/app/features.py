@@ -8,12 +8,12 @@ those dependencies automatically.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel
 
 
-class Feature(str, Enum):
+class Feature(StrEnum):
     FACE_DETECTION = "face_detection"
     FACE_MESH = "face_mesh"
     GAZE = "gaze"
