@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { drawOverlay, eyeRegion, type OverlayLayers } from "../overlay";
+import { IconCamera, IconEye } from "../icons";
 import type { FrameResult } from "../types";
 
 interface Props {
@@ -9,9 +10,11 @@ interface Props {
   result: FrameResult | null;
   layers: OverlayLayers;
   controls?: boolean;
+  /** True once the video element actually has a source loaded (live stream or uploaded file). */
+  active?: boolean;
 }
 
-export function VideoPanel({ videoRef, result, layers, controls = false }: Props) {
+export function VideoPanel({ videoRef, result, layers, controls = false, active = false }: Props) {
   const overlayRef = useRef<HTMLCanvasElement | null>(null);
   const zoomRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -54,11 +57,35 @@ export function VideoPanel({ videoRef, result, layers, controls = false }: Props
   return (
     <div className="video-panel">
       <div className="video-stage">
-        <video ref={videoRef} className="video" playsInline muted controls={controls} />
+        <video ref={videoRef} className="video" playsInline muted controls={controls && active} />
         <canvas ref={overlayRef} className="overlay" />
+        {active && !controls && (
+          <span className="video-badge">
+            <span className="status-dot" />
+            Live
+          </span>
+        )}
+        {active && controls && result && (
+          <span className="video-badge video-badge-muted">
+            <IconEye size={11} />
+            Tracking
+          </span>
+        )}
+        {!active && (
+          <div className="video-empty">
+            <IconCamera size={32} />
+            <span className="video-empty-title">No feed yet</span>
+            <span className="video-empty-hint">
+              {controls ? "Choose a video and press Analyze to see it here." : "Press Start webcam to begin analysis."}
+            </span>
+          </div>
+        )}
       </div>
       <div className="eye-zoom">
-        <span className="eye-zoom-label">Eye tracking</span>
+        <span className="eye-zoom-label">
+          <IconEye size={12} />
+          Eye tracking
+        </span>
         <canvas ref={zoomRef} width={260} height={130} className="eye-zoom-canvas" />
       </div>
     </div>

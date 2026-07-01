@@ -1,5 +1,6 @@
 // Lets the user enable only the features that make sense for their use.
 
+import { IconCheck } from "../icons";
 import type { FeatureInfo } from "../types";
 
 interface Props {
@@ -20,6 +21,9 @@ export function FeaturePicker({ features, enabled, disabled, onToggle }: Props) 
             disabled={disabled}
             onChange={() => onToggle(f.id)}
           />
+          <span className="feature-chip-box">
+            <IconCheck size={11} strokeWidth={2.5} />
+          </span>
           {f.label}
         </label>
       ))}
