@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Dashboard } from "./Dashboard";
 import { VideoPanel } from "./VideoPanel";
 import { useLiveSession } from "../useLiveSession";
+import { IconPlay, IconStop } from "../icons";
 import type { FrameResult } from "../types";
 
 const MAX_HISTORY = 150;
@@ -41,21 +42,27 @@ export function LiveView({ enabled }: { enabled: Set<string> }) {
           {status !== "running" ? (
             <button
               className="btn primary"
+              disabled={status === "connecting"}
               onClick={() => {
                 setHistory([]);
                 start([...enabled]);
               }}
             >
+              <IconPlay size={13} />
               Start webcam
             </button>
           ) : (
-            <button className="btn" onClick={stop}>
+            <button className="btn danger" onClick={stop}>
+              <IconStop size={13} />
               Stop
             </button>
           )}
-          <span className="status-pill">{status}</span>
+          <span className={`status-pill is-${status}`} role="status" aria-live="polite">
+            <span className="status-dot" />
+            {status}
+          </span>
         </div>
-        <VideoPanel videoRef={videoRef} result={result} layers={layers} />
+        <VideoPanel videoRef={videoRef} result={result} layers={layers} active={status === "running"} />
       </section>
     </main>
   );
